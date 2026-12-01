@@ -11,6 +11,8 @@ import Home from './pages/Home.jsx'
 import Stats from './pages/Stats.jsx'
 import Ibadah from './pages/Ibadah.jsx'
 import Vent from './pages/Vent.jsx'
+import Chat from './pages/Chat.jsx'
+import useChatUnread from './useChatUnread.js'
 import Learn from './pages/Learn.jsx'
 import Tools from './pages/Tools.jsx'
 import MHome from './pages/MHome.jsx'
@@ -27,6 +29,7 @@ const TABS = {
   learn: { label: 'ฮาลาเกาะฮฺ', icon: 'book' },
   tools: { label: 'เครื่องมือ', icon: 'compass' },
   vent: { label: 'ระบายใจ', icon: 'chat' },
+  chat: { label: 'แชต', icon: 'chat' },
   prayer: { label: 'เช็คละหมาด', icon: 'check' },
   attend: { label: 'เข้าฮาลาเกาะฮฺ', icon: 'calendar' },
   group: { label: 'กลุ่มของฉัน', icon: 'users' },
@@ -36,9 +39,9 @@ const TABS = {
 }
 // all = เมนูทั้งหมด (แถบข้างบนเดสก์ท็อป) / bottom = เมนูหลักที่แถบล่างบนมือถือ ที่เหลือเข้าผ่านปุ่ม "เพิ่มเติม"
 const NAV = {
-  student: { all: ['home', 'stats', 'ibadah', 'learn', 'tools', 'vent'], bottom: ['home', 'stats', 'ibadah', 'learn'] },
-  murabbi: { all: ['home', 'prayer', 'attend', 'group', 'vent', 'learn', 'tools'], bottom: ['home', 'prayer', 'attend', 'group'] },
-  admin: { all: ['admin', 'learn', 'tools'], bottom: ['admin', 'learn', 'tools'] },
+  student: { all: ['home', 'chat', 'stats', 'ibadah', 'learn', 'tools', 'vent'], bottom: ['home', 'ibadah', 'chat', 'learn'] },
+  murabbi: { all: ['home', 'chat', 'prayer', 'attend', 'group', 'vent', 'learn', 'tools'], bottom: ['home', 'chat', 'prayer', 'attend'] },
+  admin: { all: ['admin', 'chat', 'learn', 'tools'], bottom: ['admin', 'chat', 'learn', 'tools'] },
   alumni: { all: ['home', 'knowledge', 'teachers', 'learn', 'tools'], bottom: ['home', 'knowledge', 'teachers', 'learn', 'tools'] },
 }
 
@@ -80,6 +83,7 @@ export default function App() {
   }, [profile?.theme])
 
   const badges = useBadges(profile ?? { id: '', role: '' })
+  const chatUnread = useChatUnread(profile)
 
   if (!configured) {
     return (
@@ -130,14 +134,14 @@ export default function App() {
   const reload = () => loadProfile(session.user.id)
   const pendingMurabbi = profile.requested_role === 'murabbi' && profile.role === 'student'
   const go = (k) => { setTab(k); setMore(false); window.scrollTo?.({ top: 0 }) }
-  const label = (k) => (role === 'murabbi' && k === 'vent' ? 'ข้อความ' : TABS[k].label)
-  const badge = (k) => (k === 'vent' && role === 'murabbi' ? badges.vent : k === 'admin' ? badges.vent : 0)
+  const label = (k) => (role === 'murabbi' && k === 'vent' ? 'ข้อความนิรนาม' : TABS[k].label)
+  const badge = (k) => (k === 'chat' ? chatUnread : k === 'vent' && role === 'murabbi' ? badges.vent : k === 'admin' ? badges.vent : 0)
   const moreTabs = nav.all.filter((k) => !nav.bottom.includes(k))
   const moreBadge = moreTabs.reduce((n, k) => n + badge(k), 0)
 
   let page
   if (role === 'admin') {
-    page = { admin: <Admin profile={profile} />, learn: <Learn profile={profile} />, tools: <Tools /> }[current]
+    page = { admin: <Admin profile={profile} />, chat: <Chat profile={profile} />, learn: <Learn profile={profile} />, tools: <Tools /> }[current]
   } else if (role === 'alumni') {
     page = {
       home: <AlumniHome profile={profile} go={go} onProfileChange={reload} />,
@@ -149,6 +153,7 @@ export default function App() {
   } else if (role === 'murabbi') {
     page = {
       home: <MHome profile={profile} go={go} />,
+      chat: <Chat profile={profile} />,
       prayer: <PrayerCheck profile={profile} />,
       attend: <Attendance profile={profile} />,
       group: <Group profile={profile} onProfileChange={reload} />,
@@ -159,6 +164,7 @@ export default function App() {
   } else {
     page = {
       home: <Home profile={profile} go={go} onProfileChange={reload} />,
+      chat: <Chat profile={profile} />,
       stats: <Stats profile={profile} />,
       ibadah: <Ibadah profile={profile} />,
       learn: <Learn profile={profile} />,
