@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../supabase.js'
 import { addChatToken, newChatToken, readChatTokens } from '../chatTokens.js'
+import PushCard from '../PushCard.jsx'
 
 const TOPICS = ['เรื่องเรียน', 'ครอบครัว', 'เพื่อน', 'ถูกรังแก/ล้อเลียน', 'ความรู้สึก/จิตใจ', 'อื่น ๆ']
 
@@ -363,6 +364,8 @@ export default function Chat({ profile }) {
           <button className="cx-fab" onClick={() => setCreating(true)}><Ico n="plus" size={18} /> แชตใหม่</button>
         )}
       </section>
+
+      <PushCard staff={staff} />
 
       {loadErr && <p className="cx-err">{loadErr}</p>}
       {!list && <div className="cx-skel list"><i /><i /><i /></div>}
