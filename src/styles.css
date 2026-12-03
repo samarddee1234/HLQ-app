@@ -524,4 +524,15 @@ fieldset.aud legend { font-size: 15px; color: var(--muted); padding: 0; margin-b
 @media (prefers-reduced-motion: reduce) {
   .cx-item, .cx-row, .cx-thread, .cx-new, .cx-empty, .cx-skel i { animation: none !important; }
   .cx-log { scroll-behavior: auto; }
+  
+/* ===== การ์ดเปิดแจ้งเตือน ===== */
+.cx-push { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1.5px dashed var(--sky-2); border-radius: 20px; padding: 12px 14px; }
+.cx-push.on { border-style: solid; background: var(--sky); }
+.cx-push p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.cx-push-t { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.cx-push-t small { color: var(--muted); font-size: 13.5px; }
+.cx-push-ico { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--sky-2); color: var(--navy); }
+.cx-pill-btn.solid { background: var(--navy-2); color: #fff; }
+.cx-pill-btn:disabled { opacity: .5; cursor: default; }
+
 }
