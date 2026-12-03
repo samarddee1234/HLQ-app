@@ -417,3 +417,111 @@ fieldset.aud legend { font-size: 15px; color: var(--muted); padding: 0; margin-b
 .bubble-time { display: block; font-size: 12px; opacity: .75; margin-top: 2px; text-align: right; }
 .composer { display: flex; gap: 8px; align-items: flex-end; }
 .composer textarea { min-height: 48px; max-height: 140px; flex: 1; }
+
+
+/* ===== แชต v2: น่ารัก ลื่นตา (ต่อท้าย styles.css) ===== */
+.cx-wrap { display: grid; gap: 12px; }
+.cx-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--white); border: 1.5px solid var(--line); border-radius: 22px; padding: 14px 16px; }
+.cx-top h3 { margin: 0 0 2px; }
+.cx-top p { margin: 0; color: var(--muted); font-size: 15px; }
+.cx-fab, .cx-cta, .cx-pill-btn, .cx-icon-btn, .cx-send, .cx-choice, .cx-chip, .cx-item { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cx-fab { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 16px; color: #fff; font-weight: 600; background: linear-gradient(135deg, var(--navy-2), var(--blue)); box-shadow: 0 4px 12px rgba(47, 128, 237, .3); transition: transform .12s, box-shadow .2s; }
+.cx-fab:active { transform: scale(.95); }
+
+/* รายการแชต */
+.cx-list { display: grid; gap: 8px; }
+.cx-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--white); border: 1.5px solid var(--line); border-radius: 20px; padding: 12px 14px; transition: transform .12s, background .2s, box-shadow .2s; animation: cx-pop .28s ease both; }
+.cx-item:hover { background: var(--sky); box-shadow: 0 4px 14px rgba(74, 108, 196, .12); }
+.cx-item:active { transform: scale(.985); }
+.cx-item.unread { border-color: var(--navy-2); background: var(--sky); }
+.cx-item-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.cx-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cx-item.unread .cx-item-top b { color: var(--navy); }
+.cx-item-body { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 15px; }
+.cx-item.unread .cx-item-body { color: var(--ink); font-weight: 600; }
+.cx-item-side { flex: none; display: grid; justify-items: end; gap: 4px; }
+.cx-item-time { font-size: 13px; color: var(--muted); }
+.cx-item-side .badge { margin: 0; }
+.cx-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--sky-2); color: var(--navy); }
+.cx-tag.soft { background: #eef1f6; color: var(--muted); }
+.cx-avatar { flex: none; display: inline-grid; place-items: center; border-radius: 50%; color: hsl(var(--h) 45% 32%); background: hsl(var(--h) 70% 90%); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+
+/* ว่าง / โหลด */
+.cx-empty { text-align: center; background: var(--white); border: 1.5px dashed var(--sky-2); border-radius: 24px; padding: 26px 18px; animation: cx-pop .3s ease both; }
+.cx-empty h4 { margin: 6px 0 2px; font-size: 20px; }
+.cx-empty p { color: var(--muted); margin: 0 0 14px; }
+.cx-skel { display: grid; gap: 10px; padding: 12px; }
+.cx-skel i { display: block; height: 44px; border-radius: 16px; background: linear-gradient(90deg, var(--sky) 25%, #fff 50%, var(--sky) 75%); background-size: 200% 100%; animation: cx-shimmer 1.2s infinite; }
+.cx-skel i:nth-child(2) { width: 70%; justify-self: end; }
+.cx-skel.list i { height: 70px; width: 100% !important; }
+@keyframes cx-shimmer { to { background-position: -200% 0; } }
+
+/* หน้าต่างสนทนา */
+.cx-thread { display: flex; flex-direction: column; height: min(74vh, 660px); background: var(--white); border: 1.5px solid var(--line); border-radius: 24px; overflow: hidden; animation: cx-pop .25s ease both; }
+.cx-thead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: linear-gradient(135deg, var(--sky), #fff); border-bottom: 1.5px solid var(--line); }
+.cx-thead-t { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.cx-thead-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-thead-t span { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.cx-icon-btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); transition: transform .12s; }
+.cx-icon-btn:active { transform: scale(.9); }
+.cx-pill-btn { flex: none; display: inline-block; text-decoration: none; border: 1.5px solid var(--navy-2); color: var(--navy-2); background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; transition: background .15s; }
+.cx-pill-btn:hover { background: var(--sky); }
+.cx-note { margin: 0; padding: 8px 14px; font-size: 14px; background: #fff7e6; color: #7a5a1a; border-bottom: 1px solid #f3e2b8; }
+.cx-log { flex: 1; overflow-y: auto; padding: 12px 12px 6px; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--sky) 0, #fff 140%); scroll-behavior: smooth; }
+.cx-day { display: flex; justify-content: center; margin: 10px 0 8px; }
+.cx-day span { font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, .85); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
+.cx-row { display: flex; align-items: flex-end; gap: 6px; margin-top: 3px; animation: cx-pop .22s ease both; }
+.cx-row.first { margin-top: 10px; }
+.cx-row.mine { justify-content: flex-end; }
+.cx-gap { flex: none; width: 28px; }
+.cx-bubble { max-width: 78%; padding: 8px 13px 5px; font-size: 16px; line-height: 1.5; word-break: break-word; border-radius: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.cx-row.mine .cx-bubble { color: #fff; background: linear-gradient(135deg, var(--navy-2), var(--blue)); border-bottom-right-radius: 6px; }
+.cx-row.theirs .cx-bubble { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.cx-bubble.pending { opacity: .65; }
+.cx-who { display: block; font-size: 12.5px; color: var(--navy-2); margin-bottom: 1px; }
+.cx-time { display: block; text-align: right; font-size: 11.5px; opacity: .7; margin-top: 1px; }
+
+/* ช่องพิมพ์ */
+.cx-composer { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1.5px solid var(--line); background: #fff; }
+.cx-composer textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; border-radius: 22px; padding: 10px 16px; line-height: 1.4; background: var(--sky); border-color: transparent; }
+.cx-composer textarea:focus { background: #fff; border-color: var(--blue); }
+.cx-send { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy-2), var(--blue)); box-shadow: 0 3px 10px rgba(47, 128, 237, .35); transition: transform .12s, opacity .2s; }
+.cx-send:active { transform: scale(.88); }
+.cx-send:disabled { opacity: .4; box-shadow: none; cursor: default; }
+.cx-err { margin: 6px 14px; color: var(--bad); font-size: 14px; }
+
+/* ฟอร์มเริ่มแชตใหม่ */
+.cx-new { background: var(--white); border: 1.5px solid var(--line); border-radius: 24px; overflow: hidden; animation: cx-pop .25s ease both; }
+.cx-new form { padding: 4px 16px 18px; }
+.cx-q { margin: 16px 0 8px; font-size: 16px; color: var(--navy); }
+.cx-q small { color: var(--muted); font-weight: 400; }
+.cx-choices { display: grid; gap: 8px; }
+.cx-choice { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 11px 14px; transition: border-color .15s, background .15s, transform .12s; }
+.cx-choice:active { transform: scale(.985); }
+.cx-choice.on { border-color: var(--navy-2); background: var(--sky); }
+.cx-choice-ico { flex: none; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--sky-2); color: var(--navy); }
+.cx-choice.on .cx-choice-ico { background: var(--navy-2); color: #fff; }
+.cx-choice-t { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.cx-choice-t small { color: var(--muted); font-size: 14px; }
+.cx-tick { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); color: transparent; transition: all .15s; }
+.cx-choice.on .cx-tick { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; transition: all .15s; }
+.cx-chip.on { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+.cx-first { min-height: 120px; border-radius: 18px; }
+.cx-count { text-align: right; font-size: 12.5px; color: var(--muted); margin: 2px 4px 8px; }
+.cx-cta { width: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 13px 20px; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--navy-2), var(--blue)); box-shadow: 0 5px 14px rgba(47, 128, 237, .32); transition: transform .12s, opacity .2s; }
+.cx-cta.small { width: auto; padding: 10px 20px; font-size: 16px; }
+.cx-cta:active { transform: scale(.97); }
+.cx-cta:disabled { opacity: .45; box-shadow: none; cursor: default; }
+
+/* กล่องช่วยเหลือ */
+.cx-help { display: flex; gap: 12px; background: #fff7f5; border: 1.5px solid #f6d9d2; border-radius: 22px; padding: 14px 16px; }
+.cx-help p { margin: 2px 0 10px; font-size: 15px; color: #6b4a44; }
+.cx-help-ico { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: #fde4e0; color: #c2453a; }
+
+@keyframes cx-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cx-item, .cx-row, .cx-thread, .cx-new, .cx-empty, .cx-skel i { animation: none !important; }
+  .cx-log { scroll-behavior: auto; }
+}
