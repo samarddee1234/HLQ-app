@@ -3,7 +3,7 @@ import { supabase } from '../supabase.js'
 import { addIncidentToken, newIncidentToken, readIncidentTokens } from '../incidentTokens.js'
 import { Choice, Head, Ico, KINDS, SEVERITY, fmtDate, kindLabel, statusLabel } from './safetyUi.jsx'
 
-const PLACES = ['ห้องเรียน', 'โรงอาหาร', 'ห้องน้ำ', 'สนาม/ลานกิจกรรม', 'หอพัก/ทางเดิน', 'ออนไลน์', 'นอกโรงเรียน']
+const PLACES = ['มัสยิด', 'หอพักชาย', 'หอพักหญิง', 'อาคารเรียนชาย', 'อาคารเรียนหญิง',  'อาคารเรียนใหม่', 'สหกรณ์', 'ออนไลน์', 'นอกโรงเรียน']
 const today = () => new Date().toISOString().slice(0, 10)
 
 /* ---------- ฟอร์มแจ้งเหตุ ---------- */
